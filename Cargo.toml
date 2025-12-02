@@ -1,0 +1,39 @@
+[package]
+name = "esp32-c6-embassy"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.88"
+
+[dependencies]
+esp-hal = { version = "1.0.0", features = ["esp32c6", "unstable"] }
+esp-rtos = { version = "0.2.0", features = ["esp32c6", "embassy", "esp-radio"] }
+esp-println = { version = "0.14", features = ["esp32c6"] }
+esp-backtrace = { version = "0.16", features = [
+    "esp32c6",
+    "panic-handler",
+    "println",
+] }
+esp-bootloader-esp-idf = { version = "0.4", features = ["esp32c6"] }
+esp-radio = { version = "0.17", features = ["esp32c6", "wifi"] }
+esp-alloc = "0.9"
+
+embassy-executor = "0.9"
+embassy-time = "0.5"
+embassy-net = { version = "0.7", features = ["tcp", "udp", "dhcpv4", "proto-ipv4"] }
+embedded-io-async = "0.6"
+edge-dhcp = { version = "0.6", default-features = false }
+
+static_cell = "2.1"
+heapless = "0.8"
+
+[profile.dev.package.esp-radio]
+opt-level = 3
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+debug = true
+opt-level = "s"
+lto = "fat"
