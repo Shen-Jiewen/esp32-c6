@@ -8,8 +8,8 @@ rust-version = "1.88"
 [dependencies]
 esp-hal = { version = "1.0.0", features = ["esp32c6", "unstable"] }
 esp-rtos = { version = "0.2.0", features = ["esp32c6", "embassy", "esp-radio"] }
-esp-println = { version = "0.14", features = ["esp32c6"] }
-esp-backtrace = { version = "0.16", features = [
+esp-println = { version = "0.16", features = ["esp32c6"] }
+esp-backtrace = { version = "0.18", features = [
     "esp32c6",
     "panic-handler",
     "println",
